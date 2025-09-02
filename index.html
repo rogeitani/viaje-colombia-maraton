@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerario de Viaje: Colombia 2025</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Manifest and Theme Color -->
+    <meta name="theme-color" content="#1a202c">
+    <link rel="manifest" href="manifest.json" id="manifestLink">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #e2e8f0; /* text-gray-300 */
+        }
+        .tab-active {
+            background-color: #4299e1; /* bg-blue-500 */
+            color: #ffffff;
+        }
+        .content-hidden {
+            display: none;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            padding-left: 2.5rem; /* pl-10 */
+            padding-bottom: 2rem; /* pb-8 */
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.125rem; /* left-4.5 */
+            top: 0.25rem; /* top-1 */
+            bottom: 0;
+            width: 2px;
+            background-color: #4a5568; /* bg-gray-700 */
+        }
+         .timeline-item:last-child::before {
+            height: 0.25rem; /* h-1 */
+        }
+        .timeline-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem; /* w-9 */
+            height: 2.25rem; /* h-9 */
+            border-radius: 9999px; /* rounded-full */
+            background-color: #2d3748; /* bg-gray-800 */
+            z-index: 10;
+        }
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">Itinerario: Colombia 2025 🇨🇴</h1>
+            <p class="text-lg text-blue-400">Bogotá & Medellín | Maratón y Turismo</p>
+        </header>
+        
+        <!-- General Recommendations -->
+        <div class="bg-gray-800 rounded-lg shadow-lg mb-8">
+            <button id="recommendations-toggle" class="w-full text-left p-4 font-semibold text-white text-lg flex justify-between items-center">
+                <span>Recomendaciones Generales</span>
+                <svg id="toggle-icon" class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="recommendations-content" class="expand-content">
+                <div class="p-4 border-t border-gray-700 text-gray-400 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-blue-400">Clima y Ropa:</h3>
+                        <p><strong class="text-white">Bogotá:</strong> Clima frío de montaña (8-18°C). Viste en capas. Indispensable chaqueta abrigada, suéteres y un paraguas.</p>
+                        <p><strong class="text-white">Medellín:</strong> Clima primaveral (14-28°C). Ropa ligera para el día y una chaqueta liviana para la noche. Posibilidad de lluvia.</p>
+                    </div>
+                     <div>
+                        <h3 class="font-bold text-blue-400">Alojamiento en Bogotá:</h3>
+                        <p class="text-white">Cra 54a #127a-85. Casa 68. Bogotá D.C.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-blue-400">General:</h3>
+                        <p>Lleva siempre zapatos cómodos. Ten efectivo a la mano para pequeñas compras. ¡No olvides tu equipo de running y protector solar!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Itinerary Tabs -->
+        <div class="mb-6 overflow-x-auto">
+            <div class="flex space-x-2 border-b border-gray-700 whitespace-nowrap">
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300 tab-active" data-tab="1">Día 1</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="2">Día 2</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="3">Día 3</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="4">Día 4</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="5">Día 5</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="6">Día 6</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="7">Día 7</button>
+                <button class="tab-btn py-2 px-4 font-medium rounded-t-lg transition-colors duration-300" data-tab="8">Día 8</button>
+            </div>
+        </div>
+
+        <!-- Itinerary Content -->
+        <div id="itinerary-content" class="bg-gray-800 rounded-lg shadow-lg p-6">
+            <!-- Day 1 -->
+            <div class="tab-content" id="tab-1">
+                <h2 class="text-2xl font-bold text-white mb-1">Día 1: Llegada a Bogotá</h2>
+                <p class="text-gray-400 mb-6">Martes, 02 de Septiembre | Historia y Sabor Capitalino</p>
+                <div class="timeline">
+                    <!-- Timeline Item -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.428A1 1 0 0010 16.57l5.318.828a1 1 0 001.169-1.409l-7-14z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">11:00 AM - Llegada y Traslado</p>
+                            <p class="text-sm text-gray-400">Llegada al Aeropuerto El Dorado. Traslado a tu alojamiento.</p>
+                        </div>
+                    </div>
+                    <!-- Timeline Item -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454l-2.768-2.768a2.5 2.5 0 000-3.536l2.768-2.768a2.502 2.502 0 001.5-.454V5.5a2.5 2.5 0 00-2.5-2.5h-10a2.5 2.5 0 00-2.5 2.5v13a2.5 2.5 0 002.5 2.5h10a2.5 2.5 0 002.5-2.5v-2.954zM8.5 8.5a1 1 0 11-2 0 1 1 0 012 0zm0 7a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">1:00 PM - 8:00 PM - Tour Cultural y Gastronómico</p>
+                            <p class="text-sm text-gray-400 mb-4">Un recorrido intensivo por el corazón de Bogotá: La Puerta Falsa (Almuerzo), Museo del Oro, Museo Botero y cena en Andrés Carne de Res.</p>
+                             <a href="https://www.google.com/maps/dir/Carrera+54a+%23127a-85,+Bogot%C3%A1,+Colombia/La+Puerta+Falsa+Restaurant,+Calle+11+%236-50,+Bogot%C3%A1,+Colombia/Gold+Museum,+Carrera+6+%2315-88,+Cundinamarca,+Colombia/Botero+Museum,+Calle+11+%234-41,+Bogot%C3%A1,+Colombia/Andr%C3%A9s+D.C.+Bogot%C3%A1,+Calle+82+%2312+-21,+Bogot%C3%A1,+Colombia/data=!4m32!4m31!1m5!1m1!19sChIJdWhvjjGFP44RkzwAKIT5vec!2m2!1d-74.0634259!2d4.7116511999999995!1m5!1m1!19sChIJybfDx6eZP44RYZ5QuXtKwG0!2m2!1d-74.0748138!2d4.5980134!1m5!1m1!19sChIJzXwPxqaZP44R7VGgkWDNj8E!2m2!1d-74.072041099999993!2d4.6019128!1m5!1m1!19sChIJrZGCnaiZP44RrOFDQSLfni8!2m2!1d-74.0733503!2d4.596698!1m5!1m1!19sChIJsXAk_TybP44REHFuyaadU8I!2m2!1d-74.05440759999999!2d4.6664071!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ver Ruta del Día 1 en Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="tab-content content-hidden" id="tab-2">
+                 <h2 class="text-2xl font-bold text-white mb-1">Día 2: Sal y Altura</h2>
+                <p class="text-gray-400 mb-6">Miércoles, 03 de Septiembre | Maravilla Subterránea y Vistas Panorámicas</p>
+                 <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">8:00 AM - 8:00 PM - Zipaquirá y Monserrate</p>
+                            <p class="text-sm text-gray-400 mb-4">Excursión a la Catedral de Sal de Zipaquirá, regreso a Bogotá para almorzar y subida al Cerro de Monserrate para disfrutar del atardecer sobre la ciudad.</p>
+                             <a href="https://www.google.com/maps/dir/Carrera+54a+%23127a-85,+Bogot%C3%A1,+Colombia/Catedral+de+Sal+de+Zipaquir%C3%A1,+Parque+De+La+Sal,+Cundinamarca,+Colombia/Wok+Museo+Nacional,+Carrera+6+Bis+%2329-7,+Bogot%C3%A1,+Colombia/Monserrate/data=!4m26!4m25!1m5!1m1!19sChIJdWhvjjGFP44RkzwAKIT5vec!2m2!1d-74.0634259!2d4.7116511999999995!1m5!1m1!19sChIJAXt7UCBwQI4RfyOsloFI3wA!2m2!1d-74.0099171!2d5.0187!1m5!1m1!19sChIJwYF4KJuZP44REVpOwkfkxu8!2m2!1d-74.0682752!2d4.6161759!1m5!1m1!19sChIJqVmk0r-ZP44Re2BetjRRKjU!2m2!1d-74.0555255!2d4.6056728!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ver Ruta del Día 2 en Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Day 3 -->
+            <div class="tab-content content-hidden" id="tab-3">
+                 <h2 class="text-2xl font-bold text-white mb-1">Día 3: Rumbo a Medellín</h2>
+                <p class="text-gray-400 mb-6">Jueves, 04 de Septiembre | Eterna Primavera y Noche de Fiesta</p>
+                 <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.428A1 1 0 0010 16.57l5.318.828a1 1 0 001.169-1.409l-7-14z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">10:00 AM - Vuelo a Medellín</p>
+                            <p class="text-sm text-gray-400">Salida de Bogotá y llegada a Medellín.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454l-2.768-2.768a2.5 2.5 0 000-3.536l2.768-2.768a2.502 2.502 0 001.5-.454V5.5a2.5 2.5 0 00-2.5-2.5h-10a2.5 2.5 0 00-2.5 2.5v13a2.5 2.5 0 002.5 2.5h10a2.5 2.5 0 002.5-2.5v-2.954zM8.5 8.5a1 1 0 11-2 0 1 1 0 012 0zm0 7a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Tarde y Noche en El Poblado</p>
+                            <p class="text-sm text-gray-400 mb-4">Instalación en el hotel, almuerzo de bandeja paisa en Mondongo's, exploración del Parque Lleras y noche de fiesta en Perro Negro.</p>
+                             <a href="https://www.google.com/maps/dir/Jose+Maria+Cordova+International+Airport,+Vereda,+Antioquia,+Colombia/Parque+de+El+Poblado,+Medellin,+Antioquia,+Colombia/Restaurante+Mondongo's+El+Poblado,+Calle+10+%2338-38,+Medell%C3%ADn,+Antioquia,+Colombia/Black+Dog+Club,+Carrera+35+%237-83,+Antioquia,+Colombia/data=!4m26!4m25!1m5!1m1!19sChIJD3JAuHieRo4RuOG4qKKpY5I!2m2!1d-75.4279447!2d6.1714902999999994!1m5!1m1!19sChIJlVzqqCsoRI4RHqtx-IJvdD0!2m2!1d-75.5711208!2d6.2100095999999994!1m5!1m1!19sChIJJTEMeCkoRI4RUrz-xjhNnxw!2m2!1d-75.567726999999991!2d6.2097758999999995!1m5!1m1!19sChIJleYNfoKCRo4RKigUFk_25MU!2m2!1d-75.565732799999992!2d6.2069233!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ver Ruta del Día 3 en Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Day 4 -->
+            <div class="tab-content content-hidden" id="tab-4">
+                 <h2 class="text-2xl font-bold text-white mb-1">Día 4: El Arte de la Transformación</h2>
+                <p class="text-gray-400 mb-6">Viernes, 05 de Septiembre | Comuna 13 y Fernando Botero</p>
+                 <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">10:00 AM - 8:00 PM - Tour por Medellín</p>
+                            <p class="text-sm text-gray-400 mb-4">Día de exploración: Tour por la Comuna 13, visita a la Plaza Botero y el Museo de Antioquia, y una cena de alta cocina en el restaurante Carmen.</p>
+                             <a href="https://www.google.com/maps/dir/El+Poblado,+Medellin,+Antioquia,+Colombia/Estaci%C3%B3n+metro+san+javier,+Carrera+95+%2396-29,+San+Javier+II,+Medell%C3%ADn,+Antioquia,+Colombia/Plaza+Botero+-+Medell%C3%ADn,+Antioquia,+Avenida+Carabobo,+Antioquia,+Colombia/Carmen+Medell%C3%ADn,+Carrera+36+%2310a-27,+Antioquia,+Colombia/data=!4m26!4m25!1m5!1m1!19sChIJ2aZamykoRI4RcbaW_1XAICA!2m2!1d-75.5676977!2d6.2090644999999993!1m5!1m1!19sChIJnXQVU3opRI4RA-QtvBkhgzM!2m2!1d-75.6119834!2d6.2569909!1m5!1m1!19sChIJd_9Ny_4oRI4RkpiSq1F-Wi4!2m2!1d-75.5683653!2d6.2520421!1m5!1m1!19sChIJNwlQASkoRI4RLE2RqbGpVP0!2m2!1d-75.565669!2d6.2099639999999994!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ver Ruta del Día 4 en Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="tab-content content-hidden" id="tab-5">
+                 <h2 class="text-2xl font-bold text-white mb-1">Día 5: Naturaleza Pre-Maratón</h2>
+                <p class="text-gray-400 mb-6">Sábado, 06 de Septiembre | Aire Puro y Descanso</p>
+                 <div class="timeline">
+                     <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h1a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.8 14.286c.316.316.632.632.948.948l.472.472a1 1 0 001.414 0l.472-.472c.316-.316.632-.632.948-.948M12 21c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Mañana: Parque Arví</p>
+                            <p class="text-sm text-gray-400 mb-4">Sube en Metrocable a esta reserva natural para una caminata suave y relajante. Ideal para oxigenar el cuerpo antes de la carrera.</p>
+                             <a href="https://www.google.com/maps/dir/El+Poblado,+Medellin,+Antioquia,+Colombia/Parque+Arv%C3%AD,+Via+a+Piedras+Blancas,+Medell%C3%ADn,+Antioquia,+Colombia/data=!4m14!4m13!1m5!1m1!19sChIJ2aZamykoRI4RcbaW_1XAICA!2m2!1d-75.5676977!2d6.2090644999999993!1m5!1m1!19sChIJU53qpEEmRI4RLHh7IcVt7TM!2m2!1d-75.5026504!2d6.2803711999999994!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ver Ruta del Día 5 en Maps
+                            </a>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Tarde y Noche: Preparación Final</p>
+                            <p class="text-sm text-gray-400">Recoge tu kit de corredor. Descansa, hidrátate y disfruta de una cena rica en carbohidratos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div class="tab-content content-hidden" id="tab-6">
+                <h2 class="text-2xl font-bold text-white mb-1">Día 6: ¡Día de la Maratón!</h2>
+                <p class="text-gray-400 mb-6">Domingo, 07 de Septiembre | ¡A Correr en Medellín!</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">5:30 AM - Maratón de Medellín</p>
+                            <p class="text-sm text-gray-400 mb-4">¡Mucho éxito! Disfruta de la ruta y del increíble ambiente de la ciudad. El punto de partida es en Parques del Río.</p>
+                             <a href="https://www.google.com/maps/dir/El+Poblado,+Medellin,+Antioquia,+Colombia/Parques+del+R%C3%ADo,+Autopista+Sur,+Laureles+-+Estadio,+Antioquia,+Colombia/data=!4m14!4m13!1m5!1m1!19sChIJ2aZamykoRI4RcbaW_1XAICA!2m2!1d-75.5676977!2d6.2090644999999993!1m5!1m1!19sChIJO_0OFawpRI4Rd3oqEZPjfuA!2m2!1d-75.5795253!2d6.2435956999999993!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ir a la Línea de Salida
+                            </a>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4M17 3v4m2-2h-4m2 14h4m-2-2v4M12 9a3 3 0 100-6 3 3 0 000 6zM12 15a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Tarde/Noche: Celebración</p>
+                            <p class="text-sm text-gray-400">¡Felicidades, maratonista! Descansa y celebra tu logro con una merecida cena en un buen restaurante como La Provincia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div class="tab-content content-hidden" id="tab-7">
+                <h2 class="text-2xl font-bold text-white mb-1">Día 7: Regreso a Bogotá</h2>
+                <p class="text-gray-400 mb-6">Lunes, 08 de Septiembre | Últimas Compras y Despedida</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.428A1 1 0 0010 16.57l5.318.828a1 1 0 001.169-1.409l-7-14z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">10:00 AM - Vuelo a Bogotá</p>
+                            <p class="text-sm text-gray-400">Mañana tranquila en Medellín y vuelo de regreso a la capital.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Tarde en Usaquén</p>
+                            <p class="text-sm text-gray-400 mb-4">Explora el encantador barrio de Usaquén, conocido por sus calles coloniales, tiendas de artesanías y excelente gastronomía.</p>
+                             <a href="https://www.google.com/maps/dir/Carrera+54a+%23127a-85,+Bogot%C3%A1,+Colombia/Usaqu%C3%A9n,+Bogota,+Colombia/data=!4m14!4m13!1m5!1m1!19sChIJdWhvjjGFP44RkzwAKIT5vec!2m2!1d-74.0634259!2d4.7116511999999995!1m5!1m1!19sChIJ61tOXYCPP44Rb3xHQhxhUwg!2m2!1d-74.0328803!2d4.7033366999999995!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ir a Usaquén
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 8 -->
+            <div class="tab-content content-hidden" id="tab-8">
+                 <h2 class="text-2xl font-bold text-white mb-1">Día 8: ¡Hasta Pronto, Colombia!</h2>
+                <p class="text-gray-400 mb-6">Martes, 09 de Septiembre | Vuelo de Regreso a Caracas</p>
+                 <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                           <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.428A1 1 0 0010 16.57l5.318.828a1 1 0 001.169-1.409l-7-14z"></path></svg>
+                        </div>
+                        <div class="w-full">
+                            <p class="font-semibold text-white">Mañana Libre y Vuelo</p>
+                            <p class="text-sm text-gray-400 mb-4">Aprovecha para un último café colombiano y luego dirígete al aeropuerto para tu vuelo de regreso a casa.</p>
+                            <a href="https://www.google.com/maps/dir/Carrera+54a+%23127a-85,+Bogot%C3%A1,+Colombia/El+Dorado+International+Airport,+Avenida+El+Dorado+%23103-09,+Bogot%C3%A1,+Colombia/data=!4m14!4m13!1m5!1m1!19sChIJdWhvjjGFP44RkzwAKIT5vec!2m2!1d-74.0634259!2d4.7116511999999995!1m5!1m1!19sChIJB4YPQ7acP44RMK8U71RZ6o4!2m2!1d-74.146093!2d4.7009694!3e0" target="_blank" class="inline-block bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+                                Ruta al Aeropuerto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // --- Tab Functionality ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.dataset.tab;
+
+                // Update button styles
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.remove('text-white');
+                });
+                button.classList.add('tab-active');
+                button.classList.add('text-white');
+
+                // Update content visibility
+                tabContents.forEach(content => {
+                    if (content.id === `tab-${tabId}`) {
+                        content.classList.remove('content-hidden');
+                    } else {
+                        content.classList.add('content-hidden');
+                    }
+                });
+            });
+        });
+        
+        // --- Recommendations Accordion ---
+        const toggleButton = document.getElementById('recommendations-toggle');
+        const toggleContent = document.getElementById('recommendations-content');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        toggleButton.addEventListener('click', () => {
+            if (toggleContent.style.maxHeight) {
+                toggleContent.style.maxHeight = null;
+                toggleIcon.style.transform = 'rotate(0deg)';
+            } else {
+                toggleContent.style.maxHeight = toggleContent.scrollHeight + "px";
+                toggleIcon.style.transform = 'rotate(180deg)';
+            }
+        });
+
+        // --- PWA Service Worker & Manifest (for offline access) ---
+        
+        // 1. Create and inject manifest.json
+        const manifest = {
+            "name": "Itinerario de Viaje: Colombia 2025",
+            "short_name": "Colombia 2025",
+            "start_url": ".",
+            "display": "standalone",
+            "background_color": "#1a202c",
+            "theme_color": "#1a202c",
+            "description": "Itinerario de viaje personalizado para Bogotá y Medellín.",
+            "icons": [{
+                "src": "https://www.gstatic.com/images/branding/product/1x/gmd_32dp.png",
+                "sizes": "32x32",
+                "type": "image/png"
+            }, {
+                "src": "https://www.gstatic.com/images/branding/product/1x/gmd_192dp.png",
+                "sizes": "192x192",
+                "type": "image/png"
+            }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifestLink').setAttribute('href', manifestURL);
+
+        // 2. Service Worker for caching
+        const swCode = `
+            const CACHE_NAME = 'colombia-itinerary-v1';
+            const URLS_TO_CACHE = [
+                '/',
+                './Itinerario-Colombia-2025.html' 
+            ];
+
+            self.addEventListener('install', event => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(cache => {
+                            console.log('Opened cache');
+                            // The main file is the one being visited, so it's cached automatically on the first visit.
+                            // We can add other assets here if needed.
+                            return cache.addAll(URLS_TO_CACHE.filter(url => url.startsWith('http')));
+                        })
+                );
+            });
+
+            self.addEventListener('fetch', event => {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(response => {
+                            // Cache hit - return response
+                            if (response) {
+                                return response;
+                            }
+                            return fetch(event.request);
+                        }
+                    )
+                );
+            });
+        `;
+        
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Register service worker from a Blob to keep everything in one file
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
